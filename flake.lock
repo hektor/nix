@@ -318,6 +318,24 @@
         "type": "github"
       }
     },
+    "flake-utils_2": {
+      "inputs": {
+        "systems": "systems_5"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "fromYaml": {
       "flake": false,
       "locked": {
@@ -572,6 +590,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-pandoc": {
+      "locked": {
+        "lastModified": 1784497964,
+        "narHash": "sha256-vlHUuqAcbcH2RKmHbPiuQzbv1pnzzavXnI62RD0bqCU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "241313f4e8e508cb9b13278c2b0fa25b9ca27163",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "241313f4e8e508cb9b13278c2b0fa25b9ca27163",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1792210252,
@@ -715,8 +749,10 @@
         "nixpkgs": "nixpkgs_2",
         "nvim": "nvim",
         "scripts": "scripts",
+        "skills": "skills",
         "sops-nix": "sops-nix",
-        "stylix": "stylix"
+        "stylix": "stylix",
+        "zk-anki": "zk-anki"
       }
     },
     "scripts": {
@@ -739,6 +775,28 @@
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/hektor/scripts"
+      }
+    },
+    "skills": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792838601,
+        "narHash": "sha256-q/V6i6Ky8CeBYVZi+/feOk3YwcmntyZfGmkiEI5lad4=",
+        "ref": "main",
+        "rev": "04960eeaae4d59a619e8854df8fdd4b171f2384f",
+        "shallow": true,
+        "type": "git",
+        "url": "ssh://git@github.com/hektor/skills"
+      },
+      "original": {
+        "ref": "main",
+        "shallow": true,
+        "type": "git",
+        "url": "ssh://git@github.com/hektor/skills"
       }
     },
     "sops-nix": {
@@ -871,6 +929,21 @@
         "type": "github"
       }
     },
+    "systems_5": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
     "tinted-kitty": {
       "flake": false,
       "locked": {
@@ -951,6 +1024,28 @@
         "owner": "numtide",
         "repo": "flake-utils",
         "type": "github"
+      }
+    },
+    "zk-anki": {
+      "inputs": {
+        "flake-utils": "flake-utils_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "nixpkgs-pandoc": "nixpkgs-pandoc"
+      },
+      "locked": {
+        "lastModified": 1797002485,
+        "narHash": "sha256-B7ncMB99G6GQMfMD/ihsTYN+0dcQdCFGFHwnCr/PpqQ=",
+        "ref": "refs/heads/main",
+        "rev": "c611af5da633342642f2f87420ce92c781a851f7",
+        "revCount": 400,
+        "type": "git",
+        "url": "ssh://git@github.com/hektor/zk-anki"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/hektor/zk-anki"
       }
     }
   },

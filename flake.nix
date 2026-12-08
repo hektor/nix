@@ -62,8 +62,16 @@
       url = "path:./home/modules/nvim/config";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    skills = {
+      url = "git+ssh://git@github.com/hektor/skills?shallow=1&ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     scripts = {
       url = "git+ssh://git@github.com/hektor/scripts?shallow=1&ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    zk-anki = {
+      url = "git+ssh://git@github.com/hektor/zk-anki";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

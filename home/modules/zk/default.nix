@@ -1,7 +1,7 @@
 {
   config,
+  inputs,
   lib,
-  pkgs,
   ...
 }:
 
@@ -9,28 +9,28 @@ let
   cfg = config.zk;
 in
 {
+  imports = [ inputs.zk-anki.homeManagerModules.default ];
+
   options.zk = {
     enable = lib.mkEnableOption "zettelkasten";
     path = lib.mkOption {
       type = lib.types.str;
       default = "${config.home.homeDirectory}/.zk";
     };
+    anki.enable = lib.mkOption {
+      default = false;
+      type = lib.types.bool;
+    };
   };
 
   config = lib.mkIf cfg.enable {
-    home = {
-      sessionVariables.ZK_PATH = cfg.path;
-      packages = [
-        (pkgs.writeShellApplication {
-          name = "zk";
-          runtimeInputs = with pkgs; [
-            tmux
-            gh
-          ];
-          runtimeEnv.ZK_PATH = cfg.path;
-          text = builtins.readFile ./scripts/zk.sh;
-        })
-      ];
+    home.sessionVariables.ZK_PATH = cfg.path;
+
+    programs.zk = {
+      enable = true;
+      vaultPath = cfg.path;
     };
+
+    programs.zk-anki.enable = cfg.anki.enable;
   };
 }

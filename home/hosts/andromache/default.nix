@@ -65,7 +65,10 @@
   torrenting.enable = true;
   my.xdg.enable = true;
   my.yubikey.enable = true;
-  zk.enable = true;
+  zk = {
+    enable = true;
+    anki.enable = true;
+  };
 
   programs = {
     home-manager.enable = true;
