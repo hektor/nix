@@ -16,6 +16,8 @@ in
       icat = "kitty +kitten icat";
     };
 
+    xdg.mimeApps.defaultApplications."text/markdown" = "kitty-open.desktop";
+
     programs.kitty = {
       enable = true;
       package = config.nixgl.wrap pkgs.kitty;
