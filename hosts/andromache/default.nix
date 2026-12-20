@@ -1,7 +1,6 @@
 {
   lib,
   inputs,
-  config,
   pkgs,
   ...
 }:
@@ -16,10 +15,7 @@ in
     inputs.nixos-hardware.nixosModules.common-pc
     inputs.nixos-hardware.nixosModules.common-pc-ssd
     ../../modules
-    (import ../../modules/disko/zfs-encrypted-root.nix {
-      inherit lib config;
-      device = "/dev/nvme1n1";
-    })
+    ../../modules/disko/zfs-encrypted-root.nix
   ];
 
   inherit (meta) host;
@@ -95,9 +91,10 @@ in
   zfs.enable = true;
 
   disko.devices = {
+    disk.root.device = "/dev/disk/by-id/nvme-WD_BLACK_SN850X_HS_2000GB_231941801306";
     disk.data = {
       type = "disk";
-      device = "/dev/nvme0n1";
+      device = "/dev/disk/by-id/nvme-Samsung_SSD_970_EVO_1TB_S467NX0MA05851B";
       content = {
         type = "gpt";
         partitions = {

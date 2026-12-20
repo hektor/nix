@@ -1,7 +1,5 @@
 {
-  lib,
   inputs,
-  config,
   pkgs,
   ...
 }:
@@ -16,10 +14,7 @@ in
     inputs.nixos-hardware.nixosModules.common-pc-ssd
     # inputs.nixos-hardware.nixosModules.lenovo-thinkpad-e14-intel-gen7 (not available yet?)
     ../../modules
-    (import ../../modules/disko/zfs-encrypted-root.nix {
-      inherit lib config;
-      device = "/dev/nvme0n1";
-    })
+    ../../modules/disko/zfs-encrypted-root.nix
   ];
 
   inherit (meta) host;
@@ -72,6 +67,8 @@ in
   taskwarrior.enable = true;
   wol.wakes = [ "andromache" ];
   zfs.enable = true;
+
+  disko.devices.disk.root.device = "/dev/disk/by-id/nvme-KBG6AZNT1T02_LA_KIOXIA_7F3PSD56Z35V";
 
   secrets.nix = [ "signing-key" ];
   restic-backup.enable = true;
