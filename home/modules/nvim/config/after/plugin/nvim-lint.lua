@@ -1,5 +1,3 @@
-local nixCatsUtils = require("nixCatsUtils")
-
 vim.env.ESLINT_D_PPID = vim.fn.getpid()
 
 local eslint_linter = "eslint_d"
@@ -46,7 +44,7 @@ local linters = {
 
 local linters_by_ft = {}
 for language, language_linters in pairs(linters) do
-  if language == "general" or nixCatsUtils.enableForCategory("languages." .. language) then
+  if language == "general" or nixInfo(false, "settings", "languages", language) then
     for ft, ft_linters in pairs(language_linters) do
       linters_by_ft[ft] = ft_linters
     end

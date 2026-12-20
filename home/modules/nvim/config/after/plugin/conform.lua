@@ -1,5 +1,3 @@
-local nixCatsUtils = require("nixCatsUtils")
-
 local formatters = {
   general = {
     awk = { "awk" },
@@ -37,7 +35,7 @@ local formatters = {
 
 local formatters_by_ft = {}
 for language, language_formatters in pairs(formatters) do
-  if language == "general" or nixCatsUtils.enableForCategory("languages." .. language) then
+  if language == "general" or nixInfo(false, "settings", "languages", language) then
     for ft, ft_formatters in pairs(language_formatters) do
       formatters_by_ft[ft] = ft_formatters
     end

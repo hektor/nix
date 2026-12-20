@@ -9,4 +9,6 @@ ls.config.set_config({
   store_selection_keys = "<Tab>",
 })
 
-require("luasnip.loaders.from_lua").lazy_load({ paths = { require("nixCats").configDir .. "/snips" } })
+require("luasnip.loaders.from_lua").lazy_load({
+  paths = { nixInfo(vim.fn.stdpath("config"), "settings", "config_directory") .. "/snips" },
+})

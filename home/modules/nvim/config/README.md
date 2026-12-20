@@ -1,6 +1,5 @@
-# Neovim configuration
+# `nvim` configuration
 
-My neovim configuration. Available as a Nix flake [^nixcats]. When installing manually,
-`paq.nvim` is used as a fallback plugin manager.
+my neovim configuration. available as a Nix flake [^nix-wrapper-modules].
 
-[^nixcats]: Based on [this nixCats `example` template](https://github.com/BirdeeHub/nixCats-nvim/tree/77dffad8235eb77684fcb7599487c8e9f23d5b8f/templates/example)
+[^nix-wrapper-modules]: wrapped with [nix-wrapper-modules neovim module](https://github.com/nix-community/nix-wrapper-modules/tree/main/wrapperModules/n/neovim)

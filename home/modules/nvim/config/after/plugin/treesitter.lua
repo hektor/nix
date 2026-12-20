@@ -7,9 +7,7 @@ local textobjects = require("nvim-treesitter-textobjects")
 local select = require("nvim-treesitter-textobjects.select")
 local treesj = require("treesj")
 
-local is_nix = require("nixCatsUtils").isNixCats
-
-if not is_nix then
+if not nixInfo.isNix then
   treesitter.install({
     "awk",
     "bash",

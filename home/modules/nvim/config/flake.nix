@@ -1,7 +1,10 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixCats.url = "github:BirdeeHub/nixCats-nvim";
+    wrappers = {
+      url = "github:nix-community/nix-wrapper-modules";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     plugins-shipwright-nvim = {
       url = "github:rktjmp/shipwright.nvim";
@@ -25,232 +28,29 @@
   outputs =
     {
       nixpkgs,
-      nixCats,
+      wrappers,
       ...
     }@inputs:
     let
-      inherit (nixCats) utils;
       inherit (nixpkgs) lib;
-      luaPath = ./.;
-      forEachSystem = utils.eachSystem nixpkgs.lib.platforms.all;
-      extra_pkg_config = {
-        allowUnfreePredicate =
-          pkg:
-          builtins.elem (nixpkgs.lib.getName pkg) [
-            "vim-sandwich"
-            "jupytext.nvim"
-            "eyeliner.nvim"
-            "context_filetype.vim"
-            "unicode.vim"
-            "quarto-nvim"
-            "vim-openscad"
-            "nvim-highlight-colors"
-            "nvim-lint"
-          ];
-      };
-
-      mkDependencyOverlays = [
-        (utils.standardPluginOverlay inputs)
-        (_: prev: {
-          luajitPackages = prev.luajitPackages.overrideScope (
-            _: lprev: {
-              neotest = lprev.neotest.overrideAttrs (_: {
-                doCheck = false;
-              });
-            }
-          );
-        })
-      ];
-
-      categoryDefinitions =
-        {
-          pkgs,
-          categories,
-          ...
-        }:
-        let
-          themes = import ./themes.nix pkgs;
-          languages = import ./languages.nix { inherit pkgs categories; };
-        in
-        {
-          lspsAndRuntimeDeps = with pkgs; {
-            general = [
-              nodejs_24
-              curl # → plenary-nvim
-              delta
-              editorconfig-checker
-              fd
-              gawk
-              inotify-tools
-              prettier
-              prettierd
-              tree-sitter
-            ];
-            github = [ gh ];
-            languages = lib.mapAttrs (_: language: language.packages) languages;
-          };
-
-          startupPlugins = {
-            general =
-              with pkgs.vimPlugins;
-              [
-                vim-sandwich
-                context_filetype-vim
-                vim-snippets
-                unicode-vim
-                quarto-nvim
-                vimtex
-                wiki-vim
-                vim-pandoc
-                vim-pandoc-syntax
-                # TODO: ferrine/md-img-paste.vim
-                # TODO: supercollider/scvim
-                # TODO: tidalcycles/vim-tidal
-                vim-glsl
-                # TODO: timtro/glslView-nvim
-                jupytext-nvim
-                ## paq
-                eyeliner-nvim
-                fzf-lua
-                nvim-lspconfig
-                SchemaStore-nvim
-                nvim-lint
-                conform-nvim
-                luasnip
-                cmp_luasnip
-                nvim-cmp
-                cmp-nvim-lsp
-                cmp-buffer
-                cmp-path
-                plenary-nvim
-                nui-nvim
-                trouble-nvim
-                lush-nvim
-                pkgs.neovimPlugins.shipwright-nvim
-                nvim-treesitter.withAllGrammars
-                nvim-treesitter-textobjects
-                nvim-ts-context-commentstring
-                treesj
-                sniprun
-                gitsigns-nvim
-                pkgs.neovimPlugins.atlas-nvim
-                nvim-highlight-colors
-                auto-session
-                nvim-dbee
-                image-nvim
-                pkgs.neovimPlugins.beancount-nvim
-                codecompanion-nvim
-                kitty-scrollback-nvim
-                fidget-nvim
-                claudecode-nvim
-                snacks-nvim
-              ]
-              ++ themes.${categories.colorscheme or "zenwritten"};
-            languages = lib.mapAttrs (_: language: language.plugins or [ ]) languages;
-          };
-
-          optionalPlugins = {
-            general = with pkgs.vimPlugins; [
-            ];
-          };
-
-          sharedLibraries = {
-            general = [ ];
-          };
-
-          environmentVariables = { };
-        };
-
-      packageDefinitions = {
-        nvim = { pkgs, ... }: {
-          settings = {
-            suffix-path = true;
-            suffix-LD = true;
-            wrapRc = true;
-            aliases = [ "vim" ];
-          };
-          categories = {
-            general = true;
-            github = false;
-            gitlab = false;
-            colorscheme = "zenwritten";
-            typescriptServer = "ts_ls";
-            languages = lib.mapAttrs (_: language: language.enable) (import ./languages.nix { inherit pkgs; });
-          };
-        };
-      };
-      defaultPackageName = "nvim";
+      module = lib.modules.importApply ./module.nix inputs;
     in
+    {
+      homeModules.default = wrappers.lib.getInstallModule {
+        name = "nvim";
+        value = [
+          module
+          { install.optionLocation = [ "nvim" ]; }
+        ];
+      };
 
-    forEachSystem (
-      system:
-      let
-        dependencyOverlays = mkDependencyOverlays;
-        nixCatsBuilder = utils.baseBuilder luaPath {
-          inherit
-            nixpkgs
-            system
-            dependencyOverlays
-            extra_pkg_config
-            ;
-        } categoryDefinitions packageDefinitions;
-        defaultPackage = nixCatsBuilder defaultPackageName;
-        pkgs = import nixpkgs { inherit system; };
-      in
-      {
-        packages = utils.mkAllWithDefault defaultPackage;
-
-        devShells = {
-          default = pkgs.mkShell {
-            name = defaultPackageName;
-            packages = [ defaultPackage ];
-            inputsFrom = [ ];
-            shellHook = "";
+      packages = lib.genAttrs lib.platforms.all (system: {
+        default = (wrappers.lib.evalModule module).config.wrap {
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) (import ./unfree.nix);
           };
         };
-
-      }
-    )
-    // (
-      let
-        nixosModule = utils.mkNixosModules {
-          moduleNamespace = [ defaultPackageName ];
-          inherit
-            defaultPackageName
-            luaPath
-            categoryDefinitions
-            packageDefinitions
-            extra_pkg_config
-            nixpkgs
-            ;
-          dependencyOverlays = mkDependencyOverlays;
-        };
-        homeModule = utils.mkHomeModules {
-          moduleNamespace = [ defaultPackageName ];
-          inherit
-            defaultPackageName
-            luaPath
-            categoryDefinitions
-            packageDefinitions
-            extra_pkg_config
-            nixpkgs
-            ;
-          dependencyOverlays = mkDependencyOverlays;
-        };
-      in
-      {
-
-        overlays = utils.makeOverlays luaPath {
-          inherit nixpkgs extra_pkg_config;
-          dependencyOverlays = mkDependencyOverlays;
-        } categoryDefinitions packageDefinitions defaultPackageName;
-
-        nixosModules.default = nixosModule;
-        homeModules.default = homeModule;
-
-        inherit utils nixosModule homeModule;
-        inherit (utils) templates;
-      }
-    );
-
+      });
+    };
 }

@@ -1,0 +1,11 @@
+[
+  "vim-sandwich"
+  "jupytext.nvim"
+  "eyeliner.nvim"
+  "context_filetype.vim"
+  "unicode.vim"
+  "quarto-nvim"
+  "vim-openscad"
+  "nvim-highlight-colors"
+  "nvim-lint"
+]

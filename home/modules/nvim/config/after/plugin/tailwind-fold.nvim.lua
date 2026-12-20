@@ -1,4 +1,4 @@
-if not require("nixCatsUtils").enableForCategory("languages.tailwind") then
+if not nixInfo(false, "settings", "languages", "tailwind") then
   return
 end
 

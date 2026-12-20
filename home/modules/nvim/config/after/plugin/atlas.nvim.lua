@@ -1,13 +1,12 @@
-local nixCatsUtils = require("nixCatsUtils")
 local atlas = require("atlas")
 
 local providers = {}
 
-if nixCatsUtils.enableForCategory("github") then
+if nixInfo(false, "settings", "github") then
   providers.github = {}
 end
 
-if nixCatsUtils.enableForCategory("gitlab") then
+if nixInfo(false, "settings", "gitlab") then
   providers.gitlab = { base_url = "https://gitlab.com", token = vim.env.GITLAB_API_ACCESS_TOKEN }
 end
 

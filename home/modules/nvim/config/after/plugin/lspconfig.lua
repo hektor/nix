@@ -170,13 +170,12 @@ local servers = {
   },
 }
 
-local nixCatsUtils = require("nixCatsUtils")
-local typescript_server = nixCatsUtils.getCatOrDefault("typescriptServer", "ts_ls")
+local typescript_server = nixInfo("ts_ls", "settings", "typescriptServer")
 servers.typescript[typescript_server == "vtsls" and "ts_ls" or "vtsls"] = nil
 
 local enabled = {}
 for language, language_servers in pairs(servers) do
-  if nixCatsUtils.enableForCategory("languages." .. language) then
+  if nixInfo(false, "settings", "languages", language) then
     for server, config in pairs(language_servers) do
       config.capabilities = capabilities
       vim.lsp.config(server, config)

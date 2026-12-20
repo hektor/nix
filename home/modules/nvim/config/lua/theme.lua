@@ -5,4 +5,4 @@ if vim.g.vscode then
 end
 
 vim.g.zenwritten_compat = 1
-vim.cmd.colorscheme(require("nixCatsUtils").getCatOrDefault("colorscheme", "zenwritten"))
+vim.cmd.colorscheme(nixInfo("zenwritten", "settings", "colorscheme"))
