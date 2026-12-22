@@ -27,9 +27,7 @@ in
       extensions = {
         force = true;
         packages = with inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}; [
-          duckduckgo-privacy-essentials
           firefox-color
-          istilldontcareaboutcookies
           libredirect
           keepassxc-browser
           react-devtools
@@ -57,15 +55,23 @@ in
       defaultGroup = "browser";
       defaultPasskeyGroup = "browser";
     };
+    "3rdparty".Extensions."uBlock0@raymondhill.net".toOverwrite.filterLists = [
+      "user-filters"
+      "ublock-filters"
+      "ublock-badware"
+      "ublock-privacy"
+      "ublock-unbreak"
+      "ublock-quick-fixes"
+      "easylist"
+      "adguard-spyware-url"
+      "easyprivacy"
+      "urlhaus-1"
+      "curben-phishing"
+      "plowe-0"
+      "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/LegitimateURLShortener.txt"
+      "fanboy-cookiemonster"
+    ];
     ExtensionSettings = {
-      "jid1-ZAdIEUB7XOzOJw@jetpack" = {
-        default_area = "navbar";
-        private_browsing = true;
-      };
-      "idcac-pub@guus.ninja" = {
-        default_area = "navbar";
-        private_browsing = true;
-      };
       "7esoorv3@alefvanoon.anonaddy.me" = {
         default_area = "navbar";
       };
